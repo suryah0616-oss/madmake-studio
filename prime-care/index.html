@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning service booking site</title>
+<meta name="claude:search" content="Website for Prime Care Cleaning Service, a Chennai housekeeping, home and office cleaning service. Visitors add from 14 cleaning services, choose one-time, weekly or monthly visits with a discount, fill in name, phone, address, date and time, and send the booking as a WhatsApp message. Deep emerald green, gold and cream premium look with cleaning photos, twinkling sparkles and a scrolling service strip.">
+<meta name="description" content="Housekeeping service, home cleaning service and office cleaning service in Chennai. Weekly and monthly plans. Book on WhatsApp in one minute. Pay after the work is done.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: emerald and gold, like a good hotel's housekeeping card. Dark green opening with a moving illustration, cream body, white cards, gold for every action. */
+:root{
+  color-scheme:light;
+  --deep:#06241a; --green:#0e3b2e; --green2:#17604a; --gold:#d4a94e; --gold-lt:#f3d990; --cream:#faf6ee; --card:#ffffff; --ink:#13241d; --mute:#5d6e66; --line:#e9e1d0; --ok:#128a5e;
+  --display:"DM Serif Display",Georgia,"Times New Roman",serif; --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shadow:0 14px 34px rgba(8,40,28,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.55 var(--body);padding-bottom:86px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--gold-lt),var(--gold) 55%,#b98a2f);color:var(--deep);font:700 15.500px var(--body);padding:14px 24px;border:0;border-radius:99px;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px rgba(180,135,45,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.600s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ff9d2e;outline-offset:3px}
+.eyebrow{display:inline-block;font:700 12px var(--body);letter-spacing:.2em;text-transform:uppercase;color:#a67c26}
+.sample{display:inline-block;background:#fff1c9;color:#6d5200;font:600 11px var(--body);padding:2px 8px;border-radius:99px;vertical-align:middle;letter-spacing:0;text-transform:none}
+.rv{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.wait{opacity:.35;transform:translateY(26px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv.wait{opacity:1;transform:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HouseCleaningService","name":"Prime Care Cleaning Service","description":"Housekeeping service, home cleaning service and office cleaning service in Chennai.","telephone":"+919362029465","email":"rahulshil764@gmail.com","areaServed":{"@type":"City","name":"Chennai"},"openingHours":"Mo-Su 08:00-20:00","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"}}</script>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(90% 70% at 85% 10%,#1d7257 0%,var(--green) 45%,var(--deep) 100%);color:#fff;padding-bottom:54px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0;position:relative;z-index:2}
+.brand{font:400 22px var(--display);display:flex;align-items:center;gap:11px;line-height:1.05}
+.brand small{display:block;font:600 10.500px var(--body);letter-spacing:.2em;color:var(--gold-lt);margin-top:3px}
+.logo{width:40px;height:40px;border-radius:50%;border:1.500px solid var(--gold);display:grid;place-items:center;flex:none}
+.callpill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(243,217,144,.55);color:var(--gold-lt);padding:9px 14px;border-radius:99px;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.star{position:absolute;color:var(--gold-lt);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.150)}}
+.hgrid{display:grid;grid-template-columns:1.100fr 1fr;gap:34px;align-items:center;position:relative;z-index:2;padding-top:26px}
+.hero .eyebrow{color:var(--gold-lt)}
+.hero h1{font-size:clamp(40px,9.400vw,70px);margin:14px 0 0}
+.hero h1 em{color:var(--gold-lt)}
+.hero p{font-size:17.500px;max-width:42ch;margin:18px 0 26px;color:#d6e6de}
+.acts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.lnk{font-weight:600;color:#fff;text-underline-offset:4px}
+.up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.up.d1{animation-delay:.1s}.up.d2{animation-delay:.2s}.up.d3{animation-delay:.3s}.up.d4{animation-delay:.42s}
+@keyframes up{from{opacity:.01;transform:translateY(22px)}to{opacity:1;transform:none}}
+.scene{position:relative}
+.scene>img{display:block;width:100%;height:auto;aspect-ratio:4/3.300;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.35);border:1px solid rgba(243,217,144,.4)}
+.arm{transform-box:view-box;transform-origin:246px 164px;animation:wipe 1.800s ease-in-out infinite alternate}
+@keyframes wipe{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.foam circle{animation:bob 2.400s ease-in-out infinite alternate}
+.foam circle:nth-child(2){animation-delay:-.8s}.foam circle:nth-child(3){animation-delay:-1.600s}
+@keyframes bob{to{transform:translateY(-4px)}}
+.glint{animation:tw 2.200s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.chipf{position:absolute;background:#fff;color:var(--ink);font-weight:700;font-size:13.500px;padding:9px 13px;border-radius:14px;box-shadow:0 12px 26px rgba(0,0,0,.25);display:flex;gap:7px;align-items:center;animation:flt 4s ease-in-out infinite alternate}
+.chipf i{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.chipf.a{left:-6px;top:22px}.chipf.b{right:-4px;bottom:26px;animation-delay:-2s}
+@keyframes flt{to{transform:translateY(-9px)}}
+@media (max-width:800px){.hgrid{grid-template-columns:1fr;gap:28px}.hero{padding-bottom:40px}.chipf.a{left:8px}.chipf.b{right:8px}}
+</style>
+<section class="hero">
+  <svg class="star" style="left:78%;top:150px" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l2.600 9.400L24 12l-9.400 2.600L12 24l-2.600-9.400L0 12l9.400-2.600z"/></svg>
+  <svg class="star" style="right:9%;top:84px;animation-delay:-1s" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l2.600 9.400L24 12l-9.400 2.600L12 24l-2.600-9.400L0 12l9.400-2.600z"/></svg>
+  <svg class="star" style="left:56%;top:64px;animation-delay:-2s" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l2.600 9.400L24 12l-9.400 2.600L12 24l-2.600-9.400L0 12l9.400-2.600z"/></svg>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">
+        <span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f3d990" d="M12 0l2.600 9.400L24 12l-9.400 2.600L12 24l-2.600-9.400L0 12l9.400-2.600z"/></svg></span>
+        <span id="brandName">Prime Care<small>CLEANING SERVICE</small></span>
+      </div>
+      <a class="callpill" href="tel:+919362029465"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span id="phoneText">93620 29465</span></a>
+    </div>
+    <div class="hgrid">
+      <div>
+        <span class="eyebrow up">All over Chennai · Housekeeping · Home · Office</span>
+        <h1 class="up d1">A cleaner home, with <em>first-class care</em></h1>
+        <p class="up d2">Housekeeping, home cleaning and office cleaning service in Chennai. Trained team, own machines, safe products. Pay only after the work is done.</p>
+        <div class="acts up d3">
+          <a class="btn" href="#services">Choose services</a>
+          <a class="lnk" href="#plans">Weekly and monthly offers</a>
+        </div>
+      </div>
+      <div class="scene up d4">
+        <img src="img/hero.jpg" alt="A cleaner mopping the floor of a bright living room" width="1000" height="760">
+        <span class="chipf a"><i></i>Pay after work</span>
+        <span class="chipf b"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d4a94e" d="M12 0l2.600 9.400L24 12l-9.400 2.600L12 24l-2.600-9.400L0 12l9.400-2.600z"/></svg>Book in 1 minute</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mq{background:var(--deep);color:var(--gold-lt);overflow:hidden;white-space:nowrap;border-top:1px solid rgba(243,217,144,.25);padding:12px 0;font:400 18px var(--display)}
+.mq div{display:inline-block;animation:mq 34s linear infinite}
+.mq span{margin:0 18px}
+.mq span::after{content:"✦";margin-left:36px;font-size:12px;opacity:.7}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.trust div{background:var(--card);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);font-weight:600;font-size:15px;line-height:1.25;border:1px solid var(--line)}
+.trust svg{flex:none;color:#b98a2f}
+@media (max-width:780px){.trust{grid-template-columns:1fr 1fr}}
+</style>
+<div class="wrap">
+  <div class="trust rv">
+    <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>Trained cleaners</div>
+    <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h6l1 12H8zM10 9V5h4v4M14 6h4"/></svg>Safe, branded products</div>
+    <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"/></svg>Modern machines</div>
+    <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v12H4zM4 11h16M8 15h3"/></svg>Pay after the work</div>
+  </div>
+</div>
+
+<style>
+.sec{padding:56px 0 6px}
+.sec h2{font-size:clamp(32px,7vw,48px);margin-top:10px}
+.sec .lead{color:var(--mute);margin:10px 0 22px;max-width:56ch;font-size:17px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 16px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.f{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14.500px var(--body);padding:10px 17px;border-radius:99px;cursor:pointer}
+.f[aria-pressed="true"]{background:var(--green);color:var(--gold-lt);border-color:var(--green)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+.svc{background:var(--card);border-radius:22px;padding:12px 12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;border:1.500px solid var(--line);transition:border-color .2s,transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 22px 40px rgba(8,40,28,.16)}
+.svc.on{border-color:var(--gold)}
+.svc .art{height:100px;border-radius:16px;display:grid;place-items:center;color:var(--gold-lt);position:relative;overflow:hidden;background:radial-gradient(120% 120% at 80% 0%,var(--green2),var(--green) 55%,var(--deep))}
+.svc .art::before{content:"✦";position:absolute;right:12px;top:8px;font-size:13px;color:var(--gold-lt);animation:tw 3s ease-in-out infinite}
+.svc .art::after{content:"";position:absolute;inset:auto -20px -34px auto;width:90px;height:90px;border-radius:50%;border:1px solid rgba(243,217,144,.3)}
+.svc .art.ph{background-size:cover;background-position:center;height:118px}
+.svc .art.ph::before,.svc .art.ph::after{display:none}
+.svc b{font:400 19px/1.150 var(--display)}
+.svc p{margin:0;color:var(--mute);font-size:14px;line-height:1.35;flex:1}
+.add{border:1.500px solid var(--green);border-radius:99px;padding:9px;font:700 14.500px var(--body);cursor:pointer;background:transparent;color:var(--green);transition:background .2s,color .2s}
+.svc.on .add{background:var(--green);color:var(--gold-lt)}
+</style>
+<section class="sec" id="services">
+  <div class="wrap">
+    <span class="eyebrow">Our services</span>
+    <h2>Housekeeping and cleaning services</h2>
+    <p class="lead">Add one or more. We tell you the price on call after knowing the size of the place.</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<style>
+.plans{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);align-items:stretch}
+.plan{position:relative;background:var(--card);border:1.500px solid var(--line);border-radius:24px;padding:24px 20px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .25s,border-color .2s}
+.plan:hover{transform:translateY(-4px)}
+.plan.dark{background:radial-gradient(120% 100% at 90% 0%,var(--green2),var(--green) 50%,var(--deep));color:#fff;border-color:var(--gold)}
+.plan h3{font-size:27px}
+.plan .off{font:400 46px/1 var(--display);color:#b98a2f;margin:6px 0 2px}
+.plan.dark .off{color:var(--gold-lt)}
+.plan .off small{font:600 14px var(--body);margin-left:4px}
+.plan p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.plan.dark p{color:#cfe2d9}
+.plan .pick{margin-top:10px;border:1.500px solid currentColor;border-radius:99px;padding:9px;text-align:center;font-weight:700;font-size:14.500px}
+.plan[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,169,78,.35),var(--shadow)}
+.plan[aria-pressed="true"] .pick{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.ribbon{position:absolute;top:-11px;left:20px;background:var(--gold);color:var(--deep);font:700 11px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+@media (max-width:760px){.plans{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="plans">
+  <div class="wrap">
+    <span class="eyebrow">Regular cleaning offers</span>
+    <h2>Book weekly or monthly and save</h2>
+    <p class="lead">Same team each visit. Choose a plan here and it goes into your booking.</p>
+    <div class="plans rv" id="plans-list"></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.steps li::before{content:"0" counter(s);display:block;font:400 40px/1 var(--display);color:#b98a2f;margin-bottom:10px}
+.steps b{display:block;font:400 22px var(--display)}
+.steps span{color:var(--mute)}
+@media (max-width:700px){.steps{grid-template-columns:1fr}.steps li{display:grid;grid-template-columns:58px 1fr;column-gap:8px;align-items:center}.steps li::before{margin:0;grid-row:1/3}}
+</style>
+<section class="sec" id="how">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2>Three easy steps</h2>
+    <p class="lead">No app to install. No login.</p>
+    <ol class="steps rv">
+      <li><b>Add services</b><span>Tap Add on what you need.</span></li>
+      <li><b>Pick plan, day and time</b><span>Fill your address in the short form.</span></li>
+      <li><b>Send on WhatsApp</b><span>We reply with price and confirm. Pay after the work.</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.bookbox{background:radial-gradient(110% 80% at 90% 0%,var(--green2),var(--green) 45%,var(--deep));border-radius:30px;padding:30px 18px;color:#fff;margin-top:6px;border:1px solid rgba(243,217,144,.35)}
+.bookbox .eyebrow{color:var(--gold-lt)}
+.bookbox .lead{color:#cfe2d9}
+.form{background:var(--card);color:var(--ink);border-radius:22px;padding:20px;display:grid;gap:15px;grid-template-columns:1fr 1fr}
+.form .full{grid-column:1/-1}
+.form label,.form .lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;font:400 16px var(--body);color:var(--ink);background:var(--cream);border:1.500px solid var(--line);border-radius:13px;padding:12px}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--gold);background:#fff}
+.form textarea{min-height:76px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:38px;align-items:center}
+.chip{background:#eaf4ef;color:var(--green);font-weight:600;font-size:14px;padding:6px 8px 6px 12px;border-radius:99px;display:inline-flex;gap:6px;align-items:center}
+.chip button{border:0;background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;cursor:pointer;font:700 13px/1 var(--body);padding:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{border:1.500px solid var(--line);background:var(--cream);border-radius:13px;padding:10px 6px;font:600 14.500px var(--body);color:var(--ink);cursor:pointer;line-height:1.25}
+.seg button small{display:block;font-weight:600;color:#a67c26;font-size:12.500px}
+.seg button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.seg button[aria-pressed="true"] small{color:var(--gold-lt)}
+.none{color:var(--mute)}
+.err{color:#c42b1c;font-weight:600;font-size:14.500px;margin:0}
+.err:empty{display:none}
+.done{border:1.500px solid var(--ok);background:#e9f7f0;border-radius:16px;padding:14px}
+.done[hidden]{display:none}
+.done pre{white-space:pre-wrap;font:400 14.500px/1.5 var(--body);margin:8px 0 14px}
+.done .row{display:flex;gap:10px;flex-wrap:wrap}
+.btn.wa{background:#22b95b;color:#fff;box-shadow:0 10px 22px rgba(20,140,70,.35)}
+.btn.plain{background:#eaf4ef;color:var(--green);box-shadow:none}
+.btn.plain::after{display:none}
+@media (max-width:620px){.form{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="book">
+  <div class="wrap">
+    <div class="bookbox rv">
+      <span class="eyebrow">Booking</span>
+      <h2>Book your service</h2>
+      <p class="lead">Fill once. It opens in WhatsApp as a ready message.</p>
+      <form class="form" id="bookForm" novalidate>
+        <div class="full">
+          <span class="lab">Selected services</span>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="full">
+          <span class="lab">How often?</span>
+          <div class="seg" id="seg"></div>
+        </div>
+        <div><label for="f-name">Your name</label><input id="f-name" autocomplete="name" required></div>
+        <div><label for="f-phone">Mobile number</label><input id="f-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 digit number" required></div>
+        <div class="full"><label for="f-addr">Address and area</label><textarea id="f-addr" autocomplete="street-address" placeholder="Door no, street, area, landmark" required></textarea></div>
+        <div><label for="f-date">Date (first visit)</label><input id="f-date" type="date" required></div>
+        <div><label for="f-time">Time</label><select id="f-time"></select></div>
+        <div class="full"><label for="f-note">Anything we should know (optional)</label><input id="f-note" placeholder="Example: 2 BHK, 3rd floor, no lift"></div>
+        <p class="err full" id="err" role="alert"></p>
+        <div class="full"><button class="btn" type="submit" style="width:100%">Make my booking</button></div>
+        <div class="done full" id="done" hidden>
+          <b>Your booking message is ready</b>
+          <pre id="msg"></pre>
+          <div class="row">
+            <a class="btn wa" id="waLink" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <button class="btn plain" type="button" id="copyBtn">Copy message</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:0 18px}
+.faq summary{cursor:pointer;font:400 20px var(--display);padding:17px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 24px/1 var(--body);color:#b98a2f}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0;padding:0 0 17px;color:var(--mute)}
+.foot{margin-top:50px;background:var(--deep);color:#b9cfc5;font-size:14.500px;text-align:center;padding:30px 0 40px}
+.foot b{display:block;font:400 24px var(--display);color:var(--gold-lt);margin-bottom:6px}
+.bar{position:fixed;left:10px;right:10px;bottom:10px;background:var(--deep);color:#fff;border:1px solid rgba(243,217,144,.45);border-radius:99px;padding:8px 8px 8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5;box-shadow:0 14px 34px rgba(0,0,0,.35);max-width:520px;margin:0 auto}
+.bar b{font-size:15px;font-weight:600}
+.bar .btn{padding:11px 20px;box-shadow:none}
+.wafab{position:fixed;right:14px;bottom:86px;width:54px;height:54px;border-radius:50%;background:#22b95b;display:grid;place-items:center;z-index:6;box-shadow:0 8px 20px rgba(10,80,40,.45)}
+.wafab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #22b95b;animation:ring 2.400s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.700);opacity:0}}
+</style>
+<section class="sec faq">
+  <div class="wrap">
+    <span class="eyebrow">Questions</span>
+    <h2>Before you book</h2>
+    <p class="lead">Short answers.</p>
+    <details><summary>How do I know the price?</summary><p>After you send the booking, we call or message you with the price based on the size of the place. You confirm only if you are happy with it.</p></details>
+    <details><summary>Which areas do you cover?</summary><p>We come to all areas of Chennai.</p></details>
+    <details><summary>When do I pay?</summary><p>After the work is finished. No advance payment.</p></details>
+    <details><summary>How do weekly and monthly offers work?</summary><p>Choose Weekly or Monthly while booking. The offer is taken off the price of each visit.</p></details>
+    <details><summary>Do I need to keep any cleaning items ready?</summary><p>No. The team brings its own machines and cleaning products.</p></details>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap"><b>Prime Care Cleaning Service</b>Serving all areas of Chennai<br>Phone and WhatsApp: 93620 29465 · Email: rahulshil764@gmail.com<br>8 AM to 8 PM<br><span style="opacity:.7;font-size:12.500px">Photos: Unsplash</span><br><span id="devCredit" style="display:inline-block;margin-top:14px;padding-top:12px;border-top:1px solid rgba(243,217,144,.25);font-size:13.500px">Website designed and developed by <a href="https://wa.me/917401237779?text=Hi%20Surya%2C%20I%20saw%20the%20Prime%20Care%20website.%20I%20need%20a%20website%20%2F%20app%20for%20my%20business." target="_blank" rel="noopener" style="font-weight:600;color:var(--gold-lt)">Surya R</a><br>Need a website or app for your business? I build it exactly the way you want.<br>WhatsApp 74012 37779</span></div>
+</footer>
+<a class="wafab" href="https://wa.me/919362029465?text=Hi%2C%20I%20want%20to%20book%20a%20cleaning%20service" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.600 15.100L2 22l5-1.300A10 10 0 1012 2zm0 18.200a8.200 8.200 0 01-4.200-1.150l-.300-.180-3 .780.800-2.900-.200-.300A8.200 8.200 0 1112 20.200zm4.500-6.100c-.250-.120-1.460-.720-1.680-.800-.230-.080-.390-.120-.560.120-.160.250-.640.800-.780.970-.140.160-.290.180-.540.060a6.700 6.700 0 01-3.300-2.900c-.250-.430.250-.400.720-1.330.080-.160.040-.300-.020-.430-.060-.120-.560-1.340-.760-1.830-.200-.480-.400-.420-.560-.420h-.480c-.160 0-.430.060-.660.300-.230.250-.860.840-.860 2.050s.880 2.380 1 2.540c.120.160 1.740 2.650 4.200 3.720 1.560.670 2.170.730 2.950.610.470-.070 1.460-.600 1.670-1.170.200-.580.200-1.070.140-1.170-.060-.110-.220-.170-.470-.290z"/></svg></a>
+<div class="bar">
+  <b id="barText">No service added</b>
+  <a class="btn" href="#book">Book now</a>
+</div>
+
+<script>
+// ---- Change these values for the real business ----
+var BUSINESS = { name: "Prime Care Cleaning Service", whatsapp: "919362029465" };
+// Offer percentages confirmed by the owner. Change "off" here if they change.
+var PLANS = [
+  { id:"once",    name:"One time", off:0,  text:"A single visit whenever you need it." },
+  { id:"weekly",  name:"Weekly",   off:15, text:"We come every week on your chosen day.", tag:"Best saving" },
+  { id:"monthly", name:"Monthly",  off:10, text:"One deep clean every month." }
+];
+
+var P = {
+  home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+  office:'<path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3"/>',
+  bath:'<path d="M4 12h16v3a4 4 0 01-4 4H8a4 4 0 01-4-4zM6 12V6a2 2 0 014 0"/>',
+  sofa:'<path d="M5 11V8a2 2 0 012-2h10a2 2 0 012 2v3M3 12a2 2 0 014 0v3h10v-3a2 2 0 014 0v6H3z"/>',
+  bed:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5"/>',
+  carpet:'<path d="M5 5h14v14H5zM8 8h8v8H8zM5 3v2M9 3v2M15 3v2M19 3v2M5 19v2M9 19v2M15 19v2M19 19v2"/>',
+  window:'<path d="M4 4h16v16H4zM12 4v16M4 12h16"/>',
+  kitchen:'<path d="M4 10h16v10H4zM7 10V6h10v4M8 14h2M14 14h2"/>',
+  spray:'<path d="M9 9h6l1 12H8zM10 9V5h4v4M14 6h4M18 4v4"/>',
+  tank:'<path d="M6 7v10c0 1.700 2.700 3 6 3s6-1.300 6-3V7M6 7c0 1.700 2.700 3 6 3s6-1.300 6-3-2.700-3-6-3-6 1.300-6 3z"/>',
+  party:'<path d="M4 20l5-13 8 8zM14 4v3M19 6l-2 2M20 11h-3"/>',
+  floor:'<path d="M3 20h18M12 4v9M8 20l1-7h6l1 7"/>',
+  rest:'<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-2 2-2 7 0 9v9"/>',
+  sump:'<path d="M4 8h16v12H4zM9 8V4h6v4M7 14c2-2 3 2 5 0s3 2 5 0"/>'
+};
+var SERVICES = [
+  ["Home Cleaning","Full house cleaned and sanitised","home","Home","home"],
+  ["Kitchen Cleaning","Home and commercial kitchens","kitchen","Home","kitchen"],
+  ["Bathroom Cleaning","Tiles, fittings, stain removal","bath","Home","bathroom"],
+  ["Sofa Cleaning","Shampoo and vacuum","sofa","Furniture","sofa"],
+  ["Mattress Cleaning","Dust, stain and smell removal","bed","Furniture","mattress"],
+  ["Carpet Cleaning","Machine wash, dirt-free","carpet","Furniture","carpet"],
+  ["Window Cleaning","Glass, grills and tracks","window","Home","window"],
+  ["Floor Cleaning","Scrubbing and polishing","floor","Home","floor"],
+  ["Office Cleaning","Desks, floors, glass, washrooms","office","Commercial","office"],
+  ["Restaurant Cleaning","Dining area and kitchen","rest","Commercial","restaurant"],
+  ["Disinfection Services","Sanitising homes and workplaces","spray","Commercial","disinfection"],
+  ["After Party Cleaning","Back to normal after an event","party","Home","party"],
+  ["Over-head Tank Cleaning","Drain, scrub and disinfect","tank","Water","tank"],
+  ["Sump Cleaning","Sludge removal and wash","sump","Water","sump"]
+];
+var FILTERS = ["All","Home","Furniture","Commercial","Water"];
+var FLABEL = {All:"All",Home:"Home",Furniture:"Sofa and carpet",Commercial:"Office and shop",Water:"Tank and sump"};
+var picked = [], filter = "All", plan = "once";
+var $ = function(id){ return document.getElementById(id); };
+function svg(k,s){ return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[k]+'</svg>'; }
+function on(i){ return picked.indexOf(i)>-1; }
+function planOf(id){ for(var i=0;i<PLANS.length;i++) if(PLANS[i].id===id) return PLANS[i]; }
+
+(function(){ var t=""; SERVICES.forEach(function(s){ t+="<span>"+s[0]+"</span>"; }); $("mq").innerHTML=t+t; })();
+
+function draw(){
+  $("filters").innerHTML = FILTERS.map(function(f){ return '<button type="button" class="f" data-f="'+f+'" aria-pressed="'+(f===filter)+'">'+FLABEL[f]+'</button>'; }).join("");
+  $("svcGrid").innerHTML = SERVICES.map(function(s,i){
+    if(filter!=="All" && s[3]!==filter) return "";
+    return '<div class="svc'+(on(i)?" on":"")+'">'+(s[4]?'<div class="art ph" role="img" aria-label="'+s[0]+' photo" style="background-image:url(img/'+s[4]+'.jpg)"></div>':'<div class="art">'+svg(s[2],50)+'</div>')+'<b>'+s[0]+'</b><p>'+s[1]+'</p><button type="button" class="add" data-i="'+i+'" aria-pressed="'+on(i)+'">'+(on(i)?"Added ✓":"Add +")+'</button></div>';
+  }).join("");
+  $("plans-list").innerHTML = PLANS.map(function(p){
+    return '<button type="button" class="plan'+(p.tag?" dark":"")+'" data-p="'+p.id+'" aria-pressed="'+(p.id===plan)+'">'+(p.tag?'<span class="ribbon">'+p.tag+'</span>':'')+'<h3>'+p.name+'</h3><div class="off">'+(p.off?p.off+'%<small>OFF every visit</small>':'<span style="font-size:26px">Regular price</span>')+'</div><p>'+p.text+'</p><span class="pick">'+(p.id===plan?"Selected ✓":"Choose "+p.name)+'</span></button>';
+  }).join("");
+  $("seg").innerHTML = PLANS.map(function(p){
+    return '<button type="button" data-p="'+p.id+'" aria-pressed="'+(p.id===plan)+'">'+p.name+'<small>'+(p.off?p.off+"% off":"No offer")+'</small></button>';
+  }).join("");
+  $("chips").innerHTML = picked.length ? picked.map(function(i){
+    return '<span class="chip">'+SERVICES[i][0]+'<button type="button" data-i="'+i+'" aria-label="Remove '+SERVICES[i][0]+'">×</button></span>';
+  }).join("") : '<span class="none">Nothing added yet. <a href="#services">Choose services</a>.</span>';
+  $("barText").textContent = picked.length ? picked.length+" service"+(picked.length>1?"s":"")+" added" : "No service added";
+}
+document.addEventListener("click",function(e){
+  var f = e.target.closest("[data-f]");
+  if(f){ filter=f.dataset.f; draw(); return; }
+  var p = e.target.closest("[data-p]");
+  if(p){ plan=p.dataset.p; $("done").hidden=true; draw(); return; }
+  var b = e.target.closest("button[data-i]");
+  if(b){ var i=+b.dataset.i, at=picked.indexOf(i); if(at>-1) picked.splice(at,1); else picked.push(i); $("done").hidden=true; draw(); }
+});
+
+(function(){
+  var o = "";
+  for(var h=8;h<=20;h++){ o+='<option>'+(h>12?h-12:h)+":00 "+(h<12?"AM":"PM")+'</option>'; }
+  $("f-time").innerHTML = o;
+  var d = new Date(), iso = d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+  $("f-date").min = iso; $("f-date").value = iso;
+})();
+
+$("bookForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("f-name").value.trim(), phone=$("f-phone").value.replace(/\D/g,""), addr=$("f-addr").value.trim(), date=$("f-date").value;
+  var err="";
+  if(!picked.length) err="Add at least one service from the list above.";
+  else if(!name) err="Enter your name.";
+  else if(phone.length<10) err="Enter a 10 digit mobile number.";
+  else if(!addr) err="Enter the address where we should come.";
+  else if(!date) err="Choose a date.";
+  $("err").textContent = err;
+  if(err){ $("done").hidden = true; return; }
+  var p = date.split("-"), note=$("f-note").value.trim(), pl=planOf(plan);
+  var msg = "New booking - "+BUSINESS.name+"\n"
+    +"Services: "+picked.map(function(i){return SERVICES[i][0];}).join(", ")+"\n"
+    +"Plan: "+pl.name+(pl.off?" ("+pl.off+"% off)":"")+"\n"
+    +"Name: "+name+"\nMobile: "+phone+"\nAddress: "+addr+"\n"
+    +"Date: "+p[2]+"-"+p[1]+"-"+p[0]+"\nTime: "+$("f-time").value
+    +(note?"\nNote: "+note:"");
+  $("msg").textContent = msg;
+  $("waLink").href = "https://wa.me/"+BUSINESS.whatsapp+"?text="+encodeURIComponent(msg);
+  $("done").hidden = false;
+  $("done").scrollIntoView({block:"nearest"});
+});
+$("copyBtn").addEventListener("click",function(){
+  var b=this;
+  navigator.clipboard.writeText($("msg").textContent).then(function(){ b.textContent="Copied"; },function(){ b.textContent="Press and hold the message to copy"; });
+});
+draw();
+
+// gentle slide-in for sections below the first screen (they stay readable even if this never runs)
+(function(){
+  if(!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.remove("wait"); io.unobserve(en.target); } }); },{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".rv").forEach(function(el){ if(el.getBoundingClientRect().top > window.innerHeight){ el.classList.add("wait"); io.observe(el); } });
+})();
+</script>
+</body>
+</html>
